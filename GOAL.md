@@ -1,0 +1,3 @@
+Need a standalone HTML file, which contains the JS code in one place and CSS file in one place. 
+
+A number must be dropped from the top [0, 15] range. and before it land at the bottom, user needs to type the 4 digit binary format, the number dissapears if it is correct. What is being typed must be shown in the background which fills the screen. After 4 digits type, when they type 'Enter'. It must check and if it is wrong in RED and what ever is typed disappears, the user needs to type again, before the number reaches the floor. If a number reachers the floor the game is over and need to start again. It's a full screen app, nothing else is on the screen just a number falling from the top in the range of [0, 15]
