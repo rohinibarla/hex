@@ -6,10 +6,11 @@
  * Runs the falling-number game loop against whatever game is defined on
  * window.Game (see game_decimal_to_binary.js for the contract):
  *
- *   generateChallenge()                       -> challenge
+ *   generateChallenge()                        -> challenge
  *   getPromptDisplay(challenge)                -> string shown falling
  *   getCorrectAnswer(challenge)                -> string expected answer
  *   isValidInputChar(key)                      -> boolean
+ *   getMaxInputLength(challenge)               -> number (Infinity for unlimited)
  *   isInputComplete(inputBuffer, challenge)    -> boolean
  *
  * To make a new game, copy index.html, keep this file as-is, and write a
@@ -192,7 +193,7 @@ function handleDigit(key)
         return;
     }
 
-    if (inputBuffer.length >= window.Game.getCorrectAnswer(currentChallenge).length)
+    if (inputBuffer.length >= window.Game.getMaxInputLength(currentChallenge))
     {
         return;
     }

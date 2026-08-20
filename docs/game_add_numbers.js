@@ -48,10 +48,16 @@ window.Game = (function ()
         return key.length === 1 && key >= "0" && key <= "9";
     }
 
-    /* Whether the current input buffer is ready to be submitted on Enter. */
-    function isInputComplete(inputBuffer, challenge)
+    /* No cap on the number of digits typed. */
+    function getMaxInputLength()
     {
-        return inputBuffer.length === getCorrectAnswer(challenge).length;
+        return Infinity;
+    }
+
+    /* Enter validates whatever has been typed, as long as it's non-empty. */
+    function isInputComplete(inputBuffer)
+    {
+        return inputBuffer.length > 0;
     }
 
     return {
@@ -59,6 +65,7 @@ window.Game = (function ()
         getPromptDisplay: getPromptDisplay,
         getCorrectAnswer: getCorrectAnswer,
         isValidInputChar: isValidInputChar,
+        getMaxInputLength: getMaxInputLength,
         isInputComplete: isInputComplete
     };
 })();

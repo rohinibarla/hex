@@ -47,6 +47,12 @@ window.Game = (function ()
         return key === "0" || key === "1";
     }
 
+    /* Largest number of characters the input buffer may hold. */
+    function getMaxInputLength(challenge)
+    {
+        return getCorrectAnswer(challenge).length;
+    }
+
     /* Whether the current input buffer is ready to be submitted on Enter. */
     function isInputComplete(inputBuffer, challenge)
     {
@@ -58,6 +64,7 @@ window.Game = (function ()
         getPromptDisplay: getPromptDisplay,
         getCorrectAnswer: getCorrectAnswer,
         isValidInputChar: isValidInputChar,
+        getMaxInputLength: getMaxInputLength,
         isInputComplete: isInputComplete
     };
 })();
